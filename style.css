@@ -1,0 +1,571 @@
+@charset "UTF-8";
+
+body {
+  font-family:
+    "Hiragino Kaku Gothic StdN",
+    "Hiragino Kaku Gothic ProN",
+    "Avenir",
+    "Hiragino Sans",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #000;
+  background: #fff;
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #3D3B3B;
+  text-decoration: none;
+}
+
+/*section {
+  padding: 80px 20px;
+}*/
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: #fff;
+}
+
+.header ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  font-family: "Hiragino Kaku Gothic ProN";
+  font-weight: 600;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 背景 */
+.hero-bg {
+  display: flex;
+  height: 100%;
+
+}
+
+/* 赤（斜め＋グラデーション） */
+.bg-red {
+  width: 55%;
+  background: linear-gradient(to bottom,
+      #ff0000 0%,
+      #CC0000 70%,
+      #990000 100%);
+  clip-path: polygon(0 0, 85% 0, 70% 100%, 0% 100%);
+  animation: slideInLeft 0.9s ease-out forwards;
+  z-index: 2;
+}
+
+/* 画像 */
+.bg-image {
+  width: 65%;
+  height: 100%;
+  /* overflow: hidden; */
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  animation: slideInRight 1s ease-out forwards;
+
+}
+
+.bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polygon img {
+  margin-left: 90px;
+  width: 80px;
+}
+
+
+
+/* 文字 */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 80px;
+  transform: translateY(-50%);
+  color: white;
+  z-index: 10;
+  max-width: 900px;
+  /* margin: 20px 10px 20px 30px; */
+  margin: 0 auto;
+}
+
+.hero-text h1 {
+  margin-bottom: 20px;
+  font-size: 48px;
+  line-height: 63px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  /* 縦中央揃え */
+  gap: 15px;
+  /* 間の余白 */
+  font-size: 24px;
+}
+
+.venue {
+  border: 1px solid #fff;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 24px;
+  writing-mode: vertical-rl;
+  letter-spacing: 6px;
+}
+
+.date {
+  font-family: "Hiragino Kaku Gothic ProN";
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 36px;
+}
+
+.day {
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+.hy {
+  margin-left: 5px;
+}
+
+.free {
+  font-size: 36px;
+}
+
+/* アニメーション */
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  80% {
+    transform: translateX(5%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+  }
+
+  80% {
+    transform: translateX(-5%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/*2ページ目*/
+
+.intro {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+/* 背景画像 */
+.intro-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -2;
+  /* 一番奥 */
+  overflow: hidden;
+}
+
+/* 中の画像 */
+.intro-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* ★フェードインのアニメーション */
+  opacity: 0;
+  filter: blur(10px);
+  animation: bgFadeIn 2.5s ease-out forwards;
+}
+
+/* 黒のぼかし（重ねるレイヤー） */
+.intro-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  /* background: rgba(0, 0, 0, 0.2);  */
+  z-index: -1;
+  /* 画像より手前、文字より後ろ */
+
+  /* オーバーレイも一緒にフェードさせるとより滑らか */
+  opacity: 0;
+  animation: overlayFade 2s ease-out 0.5s forwards;
+}
+
+/* --- アニメーションの定義 --- */
+
+@keyframes bgFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(1.1);
+    /* 少し大きくして寄る演出 */
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* テキスト */
+.intro-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 20px;
+  color: #000;
+}
+
+.intro-text h2 {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  -webkit-text-stroke: 1px white;
+}
+
+/* メインタイトル */
+.intro-text h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 80px;
+  -webkit-text-stroke: 2px white;
+}
+
+.intro-text h1 span {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,   /* 上：白 */
+    #ff4d4d 40%,  /* 中間：明るい赤 */
+    #ff0000 100%  /* 下：赤 */
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* 説明文 */
+.intro-text p {
+  font-size: 18px;
+  font-family: "Hiragino Kaku Gothic ProN";
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #fff;
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+.info-bar {
+  width: 50%;
+  margin: 40px 0 40px 0;
+  padding: 10px 20px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+  background: linear-gradient(
+    120deg,
+    #000 0%,
+    #000 50%,
+    #ff0000 50%,
+    #ff0000 100%
+  );
+  /* ★右端の斜めカット */
+  clip-path: polygon(0 0, 100% 0, 90% 101%, 0 100%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 共通タイトル */
+.title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 60px;
+  position: relative;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: red;
+  margin: 10px auto 0;
+}
+
+/* 説明文 */
+.sub-text {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* ボタン */
+.btn-area {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  margin-bottom: 50px;
+}
+
+.btn {
+  padding: 12px 24px;
+  background: linear-gradient(
+  135deg,
+  #ff3b3b 0%,
+  #e60000 50%,
+  #b80000 100%
+);
+box-shadow:
+  inset 0 2px 4px rgba(255,255,255,0.3),
+  0 4px 10px rgba(0,0,0,0.2);
+  color: #fff;
+  border: 2px solid #aaaaaa;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ホバーで黒 */
+.btn:hover {
+  background: #000;
+  border: 2px solid #aaaaaa;
+}
+
+/* クリック時 */
+.btn:active {
+  background: #000;
+  transform: scale(0.95);
+}
+
+/* マップ */
+.map-img {
+  margin-top: 30px;
+  width: 100%; /* 親が画面幅いっぱいであることを保証する */
+}
+
+.map-img img {
+  display: block;      /* ★ 画像を「ブロック」として扱う（重要！） */
+  margin-left: auto;   /* ★ 左の余白を自動計算 */
+  margin-right: auto;  /* ★ 右の余白を自動計算（これで真ん中に来る） */
+  
+  max-width: 800px;    /* 画像の最大幅 */
+  width: 100%;         /* 画面が小さいときは画面幅に合わせる */
+}
+
+/* アクセス */
+.access-content,
+.notes-content {
+  /* max-width: 900px; */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.access-box {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 50px auto;
+  max-width: 900px;
+}
+
+.access-left,
+.access-right {
+  width: 45%;
+}
+
+.map-embed {
+  width: 100%;
+  height: 200px;
+  margin-top: 10px;
+}
+
+/* 中央揃えの見出しと赤い線 */
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  position: relative;
+  padding-bottom: 12px; /* 文字と線の間隔 */
+  margin-bottom: 30px;
+  font-family: sans-serif;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  
+  transform: translateX(-50%);
+  /* 線のサイズ：Figmaに合わせて調整してください */
+  width: 200px; 
+  height: 6px;   /* 少し太めに設定 */
+  background-color: #ff0000; /* 鮮やかな赤 */
+
+  /* ★ ここで斜めにカット */
+  /* 左上、右上、右下、左下の順 */
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+}
+
+
+.location-name {
+  position: relative; /* 正方形を配置する基準点にする */
+  padding-left: 30px;  /* 正方形の分、文字を右に寄せる */
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 30px;
+  display: flex;       /* 文字と正方形の上下位置を合わせやすくする */
+  align-items: center; /* 上下中央揃え */
+}
+
+/* ★ここに正方形を作る疑似要素を追加 */
+.location-name::before {
+  content: "";       /* 中身は空っぽ */
+  position: absolute; /* 自由な位置に配置 */
+  left: 0;           /* 親要素の左端に合わせる */
+  
+  /* 正方形のサイズ指定 */
+  width: 18px;       
+  height: 18px;      
+  
+  background-color: #ff0000; /* 赤色 */
+  
+  /* 角を丸くしたい場合は追加、完全な四角なら不要 */
+  /* border-radius: 2px; */ 
+}
+
+.sub-heading {
+  border-left: 5px solid #ffdd62; /* 黄色の縦線 */
+  padding-left: 10px;
+  margin-top: 30px;
+}
+
+.map-placeholder {
+  max-width: 500px;   /* ← 好きなサイズに調整OK（500〜700くらい） */
+  margin: 30px 0;  /* ← 中央寄せ */
+}
+
+.map-placeholder iframe {
+  width: 100%;
+  height: 400px; /* ← 高さもここで調整 */
+  border: 0;
+}
+
+/* 注意事項のリスト装飾 */
+.yellow-dots {
+  list-style: none;
+  padding-left: 0;
+}
+
+.yellow-dots li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.yellow-dots li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  background-color: #ffdd62; /* 黄色の丸 */
+  border-radius: 50%;
+}
+
+/* LINEボタン */
+.contact {
+  text-align: center;
+}
+
+.line-btn {
+  display: inline-block;
+  background-color: #06C755;
+  color: white;
+  padding: 15px 40px;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 20px;
+  box-shadow: 0 4px 0 #469c41;
+  margin-bottom: 20px;
+}
+
+.address,
+.info-text,
+.contact p,
+.notes-content li {
+  font-size: 14px;
+  font-weight: 300;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  letter-spacing: 0.05em;
+}
